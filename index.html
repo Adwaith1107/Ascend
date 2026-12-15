@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Ascend – Personal Progress Tracker</title>
+<meta name="claude:search" content="A pastel, rounded gamified productivity app. Daily tasks with a Top 3, XP and levels, streaks, habits, Pomodoro focus timer, evening review with next-day planning, weekly stats charts and achievements. Styled like a modern mobile learning app; data stays in your browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ff8e80">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ascend">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23ff8e80'/><stop offset='1' stop-color='%23b9a6f7'/></linearGradient></defs><rect width='100' height='100' rx='26' fill='url(%23g)'/><path d='M30 62 L50 30 L70 62 M38 74 H62' fill='none' stroke='white' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--b1:#fde4ec;--b2:#fff0da;--tx:#1c1c28;--mu:#6b6b7e;--cor:#ff8e80;--pk:#ff9fc0;--mi:#bdeccb;--lv:#b9a6f7;--ye:#ffe08a;--cr:#fff8ec;--pe:#ffd7b5;--dk:#221d28;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(165deg,#fdd5e3 0%,#ffe8d6 48%,#e8defc 100%) fixed;color:var(--tx);font:600 15px/1.4 Nunito,ui-rounded,system-ui,sans-serif;min-height:100vh}
+main{max-width:980px;margin:0 auto;padding:16px 14px 110px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--cor),var(--lv));display:grid;place-items:center;font-weight:900;font-size:20px;color:#fff}
+h1{font-size:26px;font-weight:900;margin:0;line-height:1.1}h2{font-size:19px;font-weight:900;margin:0 0 10px}.mu{color:var(--mu);font-size:.85em}
+.chip{background:#fff;color:var(--dk);border-radius:99px;padding:5px 12px;font-weight:800;font-size:.85em}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin-bottom:14px}
+.card{border-radius:30px;padding:20px;color:var(--dk);margin-bottom:14px;background:var(--cr)}.g .card{margin:0}
+.cor{background:var(--cor)}.pk{background:var(--pk)}.mi{background:var(--mi)}.lv{background:var(--lv)}.ye{background:var(--ye)}.pe{background:var(--pe)}
+button{font:inherit;font-weight:800;border:0;border-radius:99px;padding:10px 16px;background:rgba(255,255,255,.75);color:var(--dk);cursor:pointer;transition:.15s}
+button:hover{transform:translateY(-2px)}button.pill{background:var(--dk);color:#fff}
+input,select,textarea{font:inherit;background:rgba(255,255,255,.8);color:var(--dk);border:0;border-radius:16px;padding:10px;max-width:100%}textarea{width:100%;min-height:64px;margin:4px 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{flex:1}
+.big{font-size:68px;font-weight:900;line-height:1}.bar{height:12px;border-radius:9px;background:rgba(0,0,0,.12);overflow:hidden}.bar i{display:block;height:100%;background:var(--dk);border-radius:9px;transition:width .6s}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;flex:none}.ring b{width:116px;height:116px;border-radius:50%;background:var(--cr);display:grid;place-items:center;font-size:30px;font-weight:900;text-align:center;line-height:1.1}
+.tr{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.65);border-radius:20px;padding:10px 12px;margin-bottom:8px}.tr.done .n{text-decoration:line-through;opacity:.55}
+.ck{width:32px;height:32px;padding:0;flex:none;background:#fff;border:2px solid var(--dk)}.done .ck{background:var(--dk);color:#fff;animation:pop .45s}
+@keyframes pop{50%{transform:scale(1.5) rotate(12deg)}}.n{flex:1;min-width:0}.tg{font-size:.7em;background:rgba(0,0,0,.08);border-radius:99px;padding:1px 8px;margin-left:3px;white-space:nowrap}.od{background:#fff;color:#d6336c}
+.sm{padding:6px 10px;font-size:.8em}
+.q{display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:99px;background:rgba(255,255,255,.65);margin-bottom:6px}.q.ok{background:var(--dk);color:#fff}
+.stat{background:#fff;border-radius:20px;padding:10px;text-align:center;flex:1;min-width:80px}.stat b{display:block;font-size:24px;font-weight:900}
+.bars{display:flex;gap:8px;align-items:flex-end;height:130px}.bars div{flex:1;text-align:center;font-size:.75em}.bars i{display:block;border-radius:12px;background:var(--ye);margin-bottom:4px;min-height:8px}.bars .mx i{background:var(--cor)}
+.lb{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.7);border-radius:99px;padding:8px 14px;margin-bottom:8px}.lb b{background:var(--dk);color:#fff;border-radius:99px;padding:2px 10px}
+.hm{display:flex;gap:3px;flex-wrap:wrap;margin-top:8px}.hm i{width:13px;height:13px;border-radius:4px;background:rgba(0,0,0,.1)}.hm i.y{background:var(--dk)}
+.bd{display:flex;gap:12px;align-items:center;margin-bottom:10px}.bd .e{font-size:30px;width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}.lock{opacity:.5;filter:grayscale(1)}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--dk);border-radius:99px;padding:6px;display:flex;gap:2px;z-index:5;max-width:calc(100vw - 16px);overflow-x:auto}
+nav button{background:none;color:#fff;padding:10px 12px;font-size:19px}nav button.on{background:var(--cor)}
+#toast{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:grid;gap:6px;z-index:9}#toast div{background:var(--dk);color:#fff;padding:10px 16px;border-radius:99px;font-weight:800;animation:pop .5s}
+</style></head><body>
+<main id="v"></main><nav id="nav"></nav><div id="toast"></div>
+<script>
+const K='ascend_v1',TABS=[['Dashboard','🏠','Home'],['Tasks','✅','Tasks'],['Focus','⏱','Focus'],['Habits','🔁','Habits'],['Review','🌙','Review'],['Stats','📊','Stats'],['Awards','🏅','Awards'],['Settings','⚙️','Settings']];
+const DEF=()=>({name:'Player',tasks:[],habits:[],rev:{},aw:{},xp:0,tab:'Dashboard',xpv:{easy:10,med:20,hard:35,vhard:50,top:10,day:25,rev:10,habit:5,focus:5},cats:['Academics','Programming','Personal','Fitness','Career','Reading','Projects','Other'],limit:3,focus:[],badges:{},pom:{w:25,b:5}});
+let S;try{S=Object.assign(DEF(),JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){S=DEF()}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dstr=d=>d.toLocaleDateString('en-CA'),off=n=>{const d=new Date();d.setDate(d.getDate()+n);return dstr(d)},T0=()=>off(0),TM=()=>off(1);
+const TITLES=['Beginner','Getting Started','Consistent','Focused','Disciplined','Determined','Achiever','High Performer','Master of Consistency','Elite'];
+const lvl=x=>Math.floor(Math.sqrt(x/50))+1,base=l=>50*(l-1)*(l-1),title=l=>TITLES[l-1]||'Legend '+(l-10);
+const QUOTES=['Discipline is doing it when motivation is gone.','1% better today beats perfect someday.','Start with five minutes. Momentum follows.','Missing a day is data, not failure. Return today.','Do the postponed thing first.','Small repeated actions build large results.','Plan realistically. Finish honestly.','Progress is quiet. Keep showing up.','Take responsibility for today, not for perfection.','Learn from the stumble, then take the next step.'];
+const toast=m=>{const d=document.createElement('div');d.textContent=m;$('#toast').append(d);setTimeout(()=>d.remove(),2800)};
+function award(k,n,why){if(S.aw[k])return;S.aw[k]=1;const b=lvl(S.xp);S.xp+=n;toast('+'+n+' XP '+why);if(lvl(S.xp)>b)setTimeout(()=>toast('🎉 Level up: '+title(lvl(S.xp))),700)}
+const xpOf=t=>S.xpv[t.diff]||10,isDone=t=>t.status==='done',open=t=>t.status==='todo'||t.status==='doing';
+const doneOn=d=>S.tasks.filter(t=>t.doneOn===d),fcMin=d=>S.focus.filter(f=>f.d===d).reduce((a,f)=>a+f.m,0);
+const last=n=>[...Array(n)].map((_,i)=>off(i-n+1));
+function activeDays(){const s=new Set();S.tasks.forEach(t=>t.doneOn&&s.add(t.doneOn));Object.keys(S.rev).forEach(d=>s.add(d));S.habits.forEach(h=>h.log.forEach(d=>s.add(d)));S.focus.forEach(f=>s.add(f.d));return s}
+function streaks(){const a=[...activeDays()].sort();let best=0,run=0,prev=null;a.forEach(d=>{const gap=prev?(new Date(d)-new Date(prev))/864e5:0;run=prev&&gap<=2?run+1:1;best=Math.max(best,run);prev=d});const g=prev?(new Date(T0())-new Date(prev))/864e5:99;return{cur:prev&&g<=2?run:0,best}}
+const todays=()=>S.tasks.filter(t=>t.date===T0());
+const pctDay=d=>{const a=S.tasks.filter(t=>t.date===d);return a.length?Math.round(a.filter(isDone).length/a.length*100):0};
+const BADGES=[['first','🌱','First Step','Complete your first task',()=>S.tasks.filter(isDone).length,1],['five','⭐','Getting Started','Complete 5 tasks',()=>S.tasks.filter(isDone).length,5],['c3','🔗','Consistency','3-day streak',()=>streaks().best,3],['c7','🔥','One Week Strong','7-day streak',()=>streaks().best,7],['fm','🎯','Focus Master','Complete 5 focus sessions',()=>S.focus.length,5],['rm','📓','Reflection Master','Save 7 daily reviews',()=>Object.keys(S.rev).length,7],['pp','🏆','Perfect Planning','Finish every Top 3 task in a day',()=>new Set(S.tasks.filter(t=>t.top).map(t=>t.date)).size&&[...new Set(S.tasks.filter(t=>t.top).map(t=>t.date))].filter(d=>S.tasks.filter(t=>t.date===d&&t.top).every(isDone)).length,1],['eb','🌅','Early Bird','Complete a task before 9 AM',()=>S.tasks.filter(t=>t.doneAt&&new Date(t.doneAt).getHours()<9).length,1],['l5','🚀','Disciplined','Reach level 5',()=>lvl(S.xp),5]];
+function badgeCheck(){BADGES.forEach(b=>{if(!S.badges[b[0]]&&b[4]()>=b[5]){S.badges[b[0]]=T0();toast('🏅 Badge: '+b[2])}})}
+function taskRow(t){const od=t.date<T0()&&open(t);return `<div class="tr ${isDone(t)?'done':''}"><button class="ck" data-a="done" data-id="${t.id}">${isDone(t)?'✓':''}</button><div class="n">${t.top?'⭐ ':''}${esc(t.title)}<br><span class="tg">${esc(t.cat)}</span><span class="tg">${t.pri}</span><span class="tg">${xpOf(t)} xp</span>${od?'<span class="tg od">overdue</span>':''}${t.status==='skipped'?'<span class="tg">skipped</span>':''}</div><button class="sm" data-a="skip" data-id="${t.id}" title="Skip">⏭</button><button class="sm" data-a="move" data-id="${t.id}" title="Move to tomorrow">→</button><button class="sm" data-a="del" data-id="${t.id}" title="Delete">✕</button></div>`}
+const sel=(id,o,v)=>`<select id="${id}">${o.map(x=>Array.isArray(x)?`<option value="${x[0]}" ${x[0]===v?'selected':''}>${x[1]}</option>`:`<option ${x==v?'selected':''}>${x}</option>`).join('')}</select>`;
+const addForm=(date,p)=>`<div class="row"><input id="${p}t" placeholder="Task title" class="sp" style="min-width:140px">${sel(p+'c',S.cats,'Other')}${sel(p+'p',['Low','Medium','High','Critical'],'Medium')}${sel(p+'d',[['easy','Easy'],['med','Medium'],['hard','Hard'],['vhard','Very hard']],'med')}<label><input type="checkbox" id="${p}top"> Top 3</label><button class="pill" data-a="add" data-pre="${p}" data-date="${date}">Add</button></div>`;
+const ring=(p,c)=>`<div class="ring" style="background:conic-gradient(${c||'var(--dk)'} ${p*3.6}deg,rgba(255,255,255,.55) 0)"><b>${p}%</b></div>`;
+function dash(){const x=S.xp,l=lvl(x),lo=base(l),hi=base(l+1),tt=todays(),dn=tt.filter(isDone).length,p=tt.length?Math.round(dn/tt.length*100):0,top=tt.filter(t=>t.top),od=S.tasks.filter(t=>t.date<T0()&&open(t)),q=QUOTES[(new Date().getDate()+new Date().getMonth())%QUOTES.length],st=streaks(),yg=S.rev[off(-1)]?.mainGoal;
+ const qs=[['Finish your Top 3',top.length&&top.every(isDone)],['Complete a focus session',fcMin(T0())>0],['Check in a habit',S.habits.some(h=>h.log.includes(T0()))],['Write tonight\'s review',!!S.rev[T0()]]];
+ const wk=last(7);
+ return `${S.name==='Player'?'<div class="card ye"><h2>Choose your player name</h2><div class="row"><input id="pn" class="sp" placeholder="Enter your name" maxlength="20"><button class="pill" data-a="pname">Start</button></div></div>':''}<div class="g"><div class="card cor"><div class="mu" style="color:#5a2a25">Today's progress</div><div class="row"><div><div class="big">${p}%</div><div>${dn} of ${tt.length} tasks · ${fcMin(T0())} min focus</div></div><span class="sp"></span>${ring(p,'#fff')}</div><div class="bar" style="margin:12px 0 6px"><i style="width:${(x-lo)/(hi-lo)*100}%"></i></div><div class="row"><span>Level ${l} · ${title(l)}</span><span class="sp"></span><span>${hi-x} XP to go</span></div><div class="row" style="margin-top:10px"><button class="pill" data-a="tab" data-t="Focus">▶ Start focus</button><span class="chip">🔥 ${st.cur}-day streak</span></div></div>
+<div class="card"><h2>Last 7 days</h2>${line(wk)}<div class="mu">Daily completion · ${yg?'Yesterday\'s goal: <b>'+esc(yg)+'</b>':'Plan tomorrow tonight to set a goal.'}</div></div></div>
+<div class="g"><div class="card lv"><h2>Daily Top 3</h2>${top.map(taskRow).join('')||'<div class="mu" style="color:#2d2550">Mark up to '+S.limit+' tasks as Top 3 when adding.</div>'}${od.length?`<h2 style="margin-top:12px">Overdue (${od.length})</h2>${od.map(taskRow).join('')}`:''}</div>
+<div class="card mi"><h2>Daily quests</h2>${qs.map(a=>`<div class="q ${a[1]?'ok':''}">${a[1]?'✓':'○'} ${a[0]}</div>`).join('')}<div class="mu" style="color:#1d4a2c"><i>${q}</i></div></div></div>
+<div class="card ye"><h2>Quick add</h2>${addForm(T0(),'q')}</div>`}
+function line(days){const v=days.map(pctDay),w=300,h=90,pts=v.map((y,i)=>[10+i*(w-20)/6,h-10-y*(h-20)/100]);const d=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join('');
+ return `<svg viewBox="0 0 ${w} ${h+16}" style="width:100%"><path d="${d}L${pts[6][0]} ${h-10}L${pts[0][0]} ${h-10}Z" fill="var(--cor)" opacity=".25"/><path d="${d}" fill="none" stroke="var(--dk)" stroke-width="3" stroke-linecap="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--cor)" stroke="var(--dk)" stroke-width="2"/>`).join('')}${days.map((x,i)=>`<text x="${pts[i][0]}" y="${h+12}" font-size="9" text-anchor="middle" fill="currentColor">${new Date(x+'T12:00').toLocaleDateString('en',{weekday:'short'}).slice(0,2)}</text>`).join('')}</svg>`}
+let flt='All';
+function tasksV(){const po={Critical:0,High:1,Medium:2,Low:3},f=a=>a.filter(t=>flt==='All'||t.cat===flt).sort((a,b)=>po[a.pri]-po[b.pri]),tt=todays(),od=S.tasks.filter(t=>t.date<T0()&&open(t)),up=S.tasks.filter(t=>t.date>T0()).sort((a,b)=>a.date.localeCompare(b.date));
+ return `<div class="card ye"><h2>Add task</h2>${addForm(T0(),'a')}<div class="mu" style="margin-top:6px">Date <input type="date" id="adate" value="${T0()}"> · Top 3 limit ${S.limit}/day</div></div><div class="row" style="margin-bottom:12px">Filter ${sel('flt',['All',...S.cats],flt)}</div>
+<div class="card"><h2>Today</h2>${f(tt).map(taskRow).join('')||'<div class="mu">Nothing scheduled yet.</div>'}</div>${od.length?`<div class="card pk"><h2>Overdue</h2><div class="mu">Reschedule or reconsider. No penalty.</div>${f(od).map(taskRow).join('')}</div>`:''}
+<div class="card mi"><h2>Upcoming</h2>${f(up).map(t=>`<div class="mu">${t.date}</div>`+taskRow(t)).join('')||'<div class="mu">Nothing planned ahead.</div>'}</div>`}
+let tm={left:null,run:false,end:0,iv:null,mode:'work',task:''};
+const tf=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'),tot=()=>(tm.mode==='work'?S.pom.w:S.pom.b)*60;
+function tmUI(){const r=$('#tmr'),t=$('#tmt');if(!r)return;const p=Math.round((1-tm.left/tot())*100);r.style.background=`conic-gradient(var(--dk) ${p*3.6}deg,rgba(255,255,255,.55) 0)`;t.textContent=tf(tm.left)}
+function tick(){tm.left=Math.max(0,Math.round((tm.end-Date.now())/1000));tmUI();if(tm.left>0)return;clearInterval(tm.iv);tm.run=false;
+ if(tm.mode==='work'){S.focus.push({d:T0(),m:S.pom.w,task:tm.task});award('f:'+Date.now(),S.xpv.focus??5,'focus session');toast('Session done. Take a break.');tm.mode='break'}else{toast('Break over.');tm.mode='work'}
+ tm.left=tot();badgeCheck();save();render()}
+function focusV(){if(tm.left==null)tm.left=tot();const op=todays().filter(open);
+ return `<div class="card lv" style="text-align:center"><h2>${tm.mode==='work'?'Focus time':'Break time'}</h2><div class="ring" id="tmr" style="margin:10px auto;width:230px;height:230px"><b id="tmt" style="width:180px;height:180px;font-size:46px">${tf(tm.left)}</b></div>
+<div class="row" style="justify-content:center">${tm.mode==='work'?sel('ft',[['','No task'],...op.map(t=>[t.id,t.title])],tm.task):''}</div><div class="row" style="justify-content:center;margin-top:10px"><button class="pill" data-a="${tm.run?'fpause':'fstart'}">${tm.run?'⏸ Pause':'▶ Start'}</button><button data-a="freset">Reset</button></div></div>
+<div class="row"><div class="stat"><b>${S.focus.filter(f=>f.d===T0()).length}</b>sessions today</div><div class="stat"><b>${fcMin(T0())}</b>min today</div><div class="stat"><b>${S.focus.reduce((a,f)=>a+f.m,0)}</b>min total</div></div>`}
+function reviewV(){const d=T0(),r=S.rev[d]||{},tt=todays(),dn=tt.filter(isDone),left=S.tasks.filter(t=>t.date<=d&&open(t)),tm2=S.tasks.filter(t=>t.date===TM());
+ const f=(k,q)=>`<div>${q}</div><textarea id="r_${k}">${esc(r[k]||'')}</textarea>`;
+ return `<div class="card mi"><h2>Today's summary</h2><div class="row"><div class="stat"><b>${dn.length}/${tt.length}</b>tasks</div><div class="stat"><b>${dn.reduce((a,t)=>a+xpOf(t),0)}</b>task XP</div><div class="stat"><b>${fcMin(d)}</b>focus min</div></div>${dn.map(t=>`<div>✓ ${esc(t.title)}</div>`).join('')}</div>
+<div class="card"><h2>Reflect (+${S.xpv.rev} XP)</h2>${f('win','What did I accomplish? My biggest win?')}${f('learn','What did I learn? What went well?')}${f('better','What could be better? What distracted me?')}Mindset (1-5) ${sel('r_mood',[1,2,3,4,5],r.mood||3)}</div>
+<div class="card pk"><h2>Unfinished</h2><div class="mu">Move it or drop it.</div>${left.map(t=>`<div class="tr"><div class="n">${esc(t.title)} <span class="tg">${t.date}</span></div><button class="sm" data-a="move" data-id="${t.id}">→ Tomorrow</button><button class="sm" data-a="del" data-id="${t.id}">Drop</button></div>`).join('')||'<div>All clear 🎉</div>'}</div>
+<div class="card ye"><h2>Prepare for tomorrow</h2>Main goal for tomorrow<input id="r_goal" style="width:100%;margin:4px 0 10px" value="${esc(r.mainGoal||'')}">${addForm(TM(),'n')}${tm2.map(t=>`<div>${t.top?'⭐ ':''}${esc(t.title)}</div>`).join('')}</div><button class="pill" data-a="saveRev">Save review</button>`}
+function habitsV(){const d=T0(),l28=last(28);return `<div class="card mi"><h2>New habit</h2><div class="row"><input id="hn" class="sp" placeholder="e.g. Coding practice"><button class="pill" data-a="addH">Add</button></div></div>
+${S.habits.map(h=>`<div class="card"><div class="row"><button class="ck" data-a="togH" data-id="${h.id}" style="${h.log.includes(d)?'background:var(--dk);color:#fff':''}">${h.log.includes(d)?'✓':''}</button><b class="sp">${esc(h.name)}</b><span class="mu">${Math.round(h.log.filter(x=>l28.includes(x)).length/28*100)}% (28d)</span><button class="sm" data-a="delH" data-id="${h.id}">✕</button></div><div class="hm">${l28.map(x=>`<i class="${h.log.includes(x)?'y':''}" title="${x}"></i>`).join('')}</div></div>`).join('')||'<div class="card mu">No habits yet.</div>'}`}
+function statsV(){const w=last(7),pw=last(14).slice(0,7),n=w.map(d=>doneOn(d).length),mx=Math.max(...n,1),sum=a=>a.reduce((x,y)=>x+y,0),tw=sum(n),tp=sum(pw.map(d=>doneOn(d).length)),best=[...new Set(S.tasks.filter(t=>t.doneOn).map(t=>t.doneOn))].map(d=>[d,doneOn(d).length]).sort((a,b)=>b[1]-a[1]).slice(0,3),post=S.tasks.filter(t=>t.moved).sort((a,b)=>b.moved-a.moved).slice(0,3);
+ return `<div class="card pe"><h2>Progress</h2><div class="row"><div class="stat"><b>${tw}</b>tasks this week</div><div class="stat"><b>${sum(w.map(fcMin))}</b>focus min</div></div><div class="bars" style="margin-top:14px">${n.map((v,i)=>`<div class="${v===mx&&v?'mx':''}"><i style="height:${v/mx*100}px"></i>${new Date(w[i]+'T12:00').toLocaleDateString('en',{weekday:'short'}).slice(0,1)}</div>`).join('')}</div></div>
+<div class="g"><div class="card"><h2>Completion trend</h2>${line(w)}</div><div class="card mi"><h2>Week vs last week</h2><div class="big" style="font-size:44px">${tw>=tp?'▲':'▼'} ${Math.abs(tw-tp)}</div><div>${tw} tasks vs ${tp} last week. Steady beats spiky.</div></div></div>
+<div class="card pk"><h2>Personal bests</h2>${best.map((b,i)=>`<div class="lb"><b>#${i+1}</b><span class="sp">${b[0]}</span>${b[1]} tasks</div>`).join('')||'<div>Complete tasks to set records.</div>'}</div>
+<div class="card lv"><h2>Most postponed</h2>${post.map(t=>`<div class="lb"><span class="sp">${esc(t.title)}</span>moved ${t.moved}×</div>`).join('')||'<div>Nothing postponed. Nice.</div>'}</div>`}
+function awardsV(){return `<div class="card">${BADGES.map(b=>{const v=Math.min(b[4](),b[5]),u=S.badges[b[0]];return `<div class="bd ${u?'':'lock'}"><div class="e">${b[1]}</div><div class="sp"><b>${b[2]}</b> <span class="mu">${b[3]}</span><div class="bar" style="margin-top:4px"><i style="width:${v/b[5]*100}%"></i></div></div><span class="mu">${v}/${b[5]}</span></div>`}).join('')}</div>`}
+function setV(){return `<div class="card"><h2>Player name</h2><div class="row"><input id="sn" value="${esc(S.name)}"><button class="pill" data-a="name">Save</button></div></div>
+<div class="card ye"><h2>XP & focus</h2><div class="row">${Object.keys(S.xpv).map(k=>`${k} <input type="number" min="0" data-xp="${k}" value="${S.xpv[k]}" style="width:64px">`).join(' ')}</div><div class="row" style="margin:8px 0">Top 3 limit <input type="number" id="lim" min="1" max="10" value="${S.limit}" style="width:60px"> Work min <input type="number" id="pw" min="1" value="${S.pom.w}" style="width:60px"> Break min <input type="number" id="pb" min="1" value="${S.pom.b}" style="width:60px"></div><button class="pill" data-a="xps">Save</button></div>
+<div class="card mi"><h2>Backup</h2><textarea id="io" placeholder="Export fills this box. Paste a backup and press Import."></textarea><div class="row"><button class="pill" data-a="exp">Export JSON</button><button data-a="imp">Import</button></div></div><div class="card pk"><h2>Danger zone</h2><button class="pill" data-a="reset">Reset all data</button></div>`}
+function render(){const l=lvl(S.xp);$('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-a="tab" data-t="${t[0]}" aria-label="${t[2]}" title="${t[2]}">${t[1]}</button>`).join('');
+ $('#v').innerHTML=`<header><div class="av" data-a="tab" data-t="Settings" style="cursor:pointer" title="Edit player name">${esc(S.name[0]||'P')}</div><div class="sp"><div class="mu">Hi, ${esc(S.name)}</div><h1>${TABS.find(t=>t[0]===S.tab)[2]==='Home'?'Your day':TABS.find(t=>t[0]===S.tab)[2]}</h1></div><span class="chip">Lv ${l} · ${S.xp} XP</span></header>`+{Dashboard:dash,Tasks:tasksV,Focus:focusV,Habits:habitsV,Review:reviewV,Stats:statsV,Awards:awardsV,Settings:setV}[S.tab]();if(S.tab==='Focus')tmUI()}
+function checkDay(d){const a=S.tasks.filter(t=>t.date===d&&t.status!=='skipped');if(a.length&&a.every(isDone))award('day:'+d,S.xpv.day,'daily bonus!')}
+document.addEventListener('change',e=>{if(e.target.id==='flt'){flt=e.target.value;render()}if(e.target.id==='ft')tm.task=e.target.value});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,t=S.tasks.find(x=>x.id===id),h=S.habits.find(x=>x.id===id);
+ if(a==='tab')S.tab=b.dataset.t;
+ else if(a==='add'){const p=b.dataset.pre,ti=$('#'+p+'t').value.trim();if(!ti){toast('Enter a title');return}let date=b.dataset.date;if(p==='a')date=$('#adate').value||date;let top=$('#'+p+'top').checked;if(top&&S.tasks.filter(x=>x.date===date&&x.top).length>=S.limit){top=false;toast('Top limit reached; added as normal')}
+  S.tasks.push({id:'t'+Date.now()+Math.random().toString(36).slice(2,5),title:ti,cat:$('#'+p+'c').value,pri:$('#'+p+'p').value,diff:$('#'+p+'d').value,date,top,status:'todo',moved:0})}
+ else if(a==='done'&&t){if(isDone(t)){t.status='todo';t.doneOn=null}else{t.status='done';t.doneOn=T0();t.doneAt=Date.now();award('t:'+t.id,xpOf(t),'task');if(t.top)award('top:'+t.id,S.xpv.top,'Top 3');checkDay(t.date)}}
+ else if(a==='skip'&&t)t.status=t.status==='skipped'?'todo':'skipped';
+ else if(a==='move'&&t){t.date=TM();t.moved=(t.moved||0)+1;toast('Moved to tomorrow')}
+ else if(a==='del'&&t){if(!confirm('Delete this task?'))return;S.tasks=S.tasks.filter(x=>x!==t)}
+ else if(a==='saveRev'){const d=T0();S.rev[d]={win:$('#r_win').value,learn:$('#r_learn').value,better:$('#r_better').value,mood:+$('#r_mood').value,mainGoal:$('#r_goal').value};award('r:'+d,S.xpv.rev,'reflection');toast('Review saved. Rest well.')}
+ else if(a==='addH'){const n=$('#hn').value.trim();if(!n)return;S.habits.push({id:'h'+Date.now(),name:n,log:[]})}
+ else if(a==='togH'&&h){const d=T0(),i=h.log.indexOf(d);if(i>=0)h.log.splice(i,1);else{h.log.push(d);award('h:'+h.id+':'+d,S.xpv.habit,'habit')}}
+ else if(a==='delH'&&h){if(!confirm('Delete habit?'))return;S.habits=S.habits.filter(x=>x!==h)}
+ else if(a==='fstart'){tm.end=Date.now()+tm.left*1000;tm.run=true;tm.iv=setInterval(tick,1000)}
+ else if(a==='fpause'){clearInterval(tm.iv);tm.run=false;tm.left=Math.round((tm.end-Date.now())/1000)}
+ else if(a==='freset'){clearInterval(tm.iv);tm.run=false;tm.mode='work';tm.left=tot()}
+ else if(a==='name')S.name=$('#sn').value.trim()||'Player';
+ else if(a==='pname'){const n=$('#pn').value.trim();if(!n){toast('Enter a name');return}S.name=n.slice(0,20);toast('Welcome, '+S.name)}
+ else if(a==='xps'){document.querySelectorAll('[data-xp]').forEach(i=>S.xpv[i.dataset.xp]=Math.max(0,+i.value||0));S.limit=+$('#lim').value||3;S.pom={w:+$('#pw').value||25,b:+$('#pb').value||5};if(!tm.run)tm.left=tot();toast('Saved')}
+ else if(a==='exp'){$('#io').value=JSON.stringify(S);return}
+ else if(a==='imp'){try{const o=JSON.parse($('#io').value);if(!o.tasks||!confirm('Replace current data?'))return;S=Object.assign(DEF(),o);toast('Imported')}catch(x){toast('Invalid backup');return}}
+ else if(a==='reset'){if(!confirm('Erase everything? This cannot be undone.'))return;S=DEF()}
+ badgeCheck();save();render()});
+render();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
